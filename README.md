@@ -81,8 +81,50 @@ public/
   css/style.css        All styling and responsive rules
   js/main.js           Mobile nav, scroll reveals, FAQ, note preview
   images/favicon.svg   Site icon
-docker-compose.yml     PostgreSQL 17 service
+Dockerfile             Production image build
+docker-entrypoint.sh   Runs Prisma migrations then starts the app
+docker-compose.yml     App + PostgreSQL 17 services
+.dockerignore          Keeps secrets/build junk out of the image
+Jenkinsfile            Build, version, push, and EC2 deploy pipeline
 .env.example           Environment template
+```
+
+## Docker & Jenkins deployment
+
+The app is built into a versioned image and deployed to EC2 through `Jenkinsfile`.
+
+### What Jenkins does
+
+1. Checks out the repo and computes an image tag: `<BUILD_NUMBER>-<git-sha>`, e.g. `bluells/aegis-cyber:42-a1b2c3d`.
+2. Builds the app with `docker compose build app`.
+3. Logs in to Docker Hub with credential `docker-creds`, pushes the versioned tag, and also updates `bluells/aegis-cyber:latest`.
+4. SSHs to `ec2-user@50.16.123.15` using credential `ec2-ssh-key`, copies `docker-compose.yml`, logs in to Docker on EC2, pulls the exact versioned image, removes the old `aegis-app` container, and starts the stack with `docker compose up -d app`.
+
+The container entrypoint runs `prisma migrate deploy` before starting Node, so a fresh EC2 database gets the schema automatically.
+
+### Required Jenkins credentials
+
+| Credential ID | Type | Value |
+| --- | --- | --- |
+| `docker-creds` | Username/password | Docker Hub username `bluells` + password/access token for the private repo |
+| `ec2-ssh-key` | SSH private key | Contents of `~/.ssh/docker-1.pem` |
+
+Jenkins must be able to run `docker`, `docker compose`, `ssh`, and `scp`. Its Docker socket must be mounted (`/var/run/docker.sock`). The EC2 security group must allow SSH from Jenkins and port `3000` from wherever you want to browse the site.
+
+### Deploy manually (same result as Jenkins)
+
+```bash
+export APP_IMAGE=bluells/aegis-cyber:<version>
+docker compose build app
+echo "$DOCKERHUB_TOKEN" | docker login -u bluells --password-stdin
+docker push "$APP_IMAGE"
+docker tag "$APP_IMAGE" bluells/aegis-cyber:latest
+docker push bluells/aegis-cyber:latest
+
+ssh -i ~/.ssh/docker-1.pem ec2-user@50.16.123.15 "mkdir -p /home/ec2-user/aegis"
+scp -i ~/.ssh/docker-1.pem docker-compose.yml ec2-user@50.16.123.15:/home/ec2-user/aegis/
+ssh -i ~/.ssh/docker-1.pem ec2-user@50.16.123.15 \
+  "cd /home/ec2-user/aegis && export APP_IMAGE='$APP_IMAGE' && docker compose pull app && docker rm -f aegis-app || true && docker compose up -d app"
 ```
 
 ## Notes
