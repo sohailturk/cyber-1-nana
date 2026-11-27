@@ -1,0 +1,119 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero page-hero--compact">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="container page-hero-inner">
+      <span class="eyebrow reveal"><svg class="icon"><use href="#i-mail"></use></svg> Contact us</span>
+      <h1 class="reveal">Let's secure<br><span class="gradient-text">what matters.</span></h1>
+      <p class="reveal">Tell us what you're working on. A senior member of our team will respond within one business day.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="form-panel reveal">
+        <% if (success) { %>
+          <div class="alert alert--success" role="status">
+            <span class="alert-icon"><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+            <div><strong>Message received.</strong><p>Thanks for reaching out. A member of our team will be in touch within one business day.</p></div>
+          </div>
+        <% } %>
+        <% if (errors.form) { %>
+          <div class="alert alert--error" role="alert"><%= errors.form %></div>
+        <% } %>
+
+        <div class="form-head">
+          <h2>Request a free assessment</h2>
+          <p>No commitment, no sales pressure. Just a clear conversation about your security.</p>
+        </div>
+
+        <form method="POST" action="/contact" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Full name <span>*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" value="<%= values.name || '' %>" <%= errors.name ? 'aria-invalid="true" aria-describedby="name-error"' : '' %>>
+              <% if (errors.name) { %><small class="field-error" id="name-error"><%= errors.name %></small><% } %>
+            </div>
+            <div class="field">
+              <label for="email">Work email <span>*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" value="<%= values.email || '' %>" <%= errors.email ? 'aria-invalid="true" aria-describedby="email-error"' : '' %>>
+              <% if (errors.email) { %><small class="field-error" id="email-error"><%= errors.email %></small><% } %>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="Acme Inc." value="<%= values.company || '' %>">
+            </div>
+            <div class="field">
+              <label for="service">Interested in</label>
+              <div class="select-wrap">
+                <select id="service" name="service">
+                  <option value="">Not sure yet</option>
+                  <% services.forEach(function(service) { %>
+                    <option value="<%= service.title %>" <%= values.service === service.title ? 'selected' : '' %>><%= service.title %></option>
+                  <% }); %>
+                </select>
+                <svg class="icon"><use href="#i-chevron-down"></use></svg>
+              </div>
+              <% if (errors.service) { %><small class="field-error"><%= errors.service %></small><% } %>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">How can we help? <span>*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us about your environment, goals, or any urgent concerns..." <%= errors.message ? 'aria-invalid="true" aria-describedby="message-error"' : '' %>><%= values.message || '' %></textarea>
+            <% if (errors.message) { %><small class="field-error" id="message-error"><%= errors.message %></small><% } %>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Send message <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+          <p class="form-note"><svg class="icon"><use href="#i-lock"></use></svg> Your information stays confidential and is never shared with third parties.</p>
+        </form>
+      </div>
+
+      <aside class="contact-aside reveal">
+        <div class="info-card">
+          <h3>Reach us directly</h3>
+          <a class="info-row" href="mailto:<%= company.email %>"><span class="info-icon"><svg class="icon"><use href="#i-mail"></use></svg></span><span><small>Email</small><strong><%= company.email %></strong></span></a>
+          <a class="info-row" href="tel:<%= company.phone.replace(/[^\d+]/g, '') %>"><span class="info-icon"><svg class="icon"><use href="#i-phone"></use></svg></span><span><small>Phone</small><strong><%= company.phone %></strong></span></a>
+          <div class="info-row"><span class="info-icon"><svg class="icon"><use href="#i-pin"></use></svg></span><span><small>Office</small><strong><%= company.address %></strong></span></div>
+        </div>
+
+        <div class="info-card info-card--dark">
+          <span class="section-label"><svg class="icon"><use href="#i-clock"></use></svg> Response times</span>
+          <p>General enquiries: <strong>within 1 business day</strong></p>
+          <p>Existing clients: <strong>within 1 hour</strong></p>
+          <div class="status-pill"><span class="status-dot"></span> SOC available 24/7/365</div>
+        </div>
+
+        <div class="emergency-card">
+          <span class="emergency-icon"><svg class="icon"><use href="#i-alert"></use></svg></span>
+          <div><strong>Active security incident?</strong><p>Don't wait for a form response. Call our emergency line: <a href="tel:+18005550199">+1 (800) 555-0199</a></p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container faq-grid">
+      <div class="approach-copy reveal">
+        <span class="section-label"><svg class="icon"><use href="#i-spark"></use></svg> Good to know</span>
+        <h2>Frequently asked questions.</h2>
+        <p>Still have a question? Just ask us in the form above — we're happy to help.</p>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>What happens in a free assessment?<svg class="icon"><use href="#i-chevron-down"></use></svg></summary><p>A 30-minute conversation where we review your current setup, discuss your biggest risks, and outline practical next steps. There's no obligation and no sales pitch.</p></details>
+        <details class="faq-item"><summary>Do you work with small teams?<svg class="icon"><use href="#i-chevron-down"></use></svg></summary><p>Absolutely. Our engagement models are designed to scale from growing startups to global enterprises. We'll recommend only what makes sense for your size and maturity.</p></details>
+        <details class="faq-item"><summary>How quickly can you respond to an incident?<svg class="icon"><use href="#i-chevron-down"></use></svg></summary><p>Our emergency line is answered 24/7. Existing managed clients receive a response within one hour, with containment support starting as soon as we're engaged.</p></details>
+        <details class="faq-item"><summary>Will you work with our existing tools?<svg class="icon"><use href="#i-chevron-down"></use></svg></summary><p>Yes. We integrate with the tools you already own wherever possible and only recommend changes when they will meaningfully improve your security posture.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <div class="eyebrow reveal"><span class="pulse-dot"></span> Cyber defense that never sleeps</div>
+        <h1 class="reveal">Secure what matters.<br><span class="gradient-text">Stay ahead of threats.</span></h1>
+        <p class="hero-lead reveal">We combine elite threat intelligence, continuous monitoring, and hands-on incident response so your business can move forward with confidence.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary btn-lg" href="/contact">Get a free assessment <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+          <a class="btn btn-ghost btn-lg" href="/services">Explore services</a>
+        </div>
+        <div class="hero-proof reveal">
+          <div class="avatar-stack" aria-hidden="true"><span>SM</span><span>JO</span><span>ER</span><span>+</span></div>
+          <p><strong>500+</strong> organizations trust us to protect their most critical assets.</p>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="art-halo"></div>
+        <svg class="hero-svg" viewBox="0 0 520 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="shieldGrad" x1="175" y1="90" x2="345" y2="318" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/>
+            </linearGradient>
+            <linearGradient id="lineGrad" x1="110" y1="150" x2="410" y2="330" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22d3ee" stop-opacity=".1"/><stop offset=".5" stop-color="#22d3ee" stop-opacity=".6"/><stop offset="1" stop-color="#6366f1" stop-opacity=".1"/>
+            </linearGradient>
+            <filter id="softGlow" x="120" y="50" width="280" height="340" filterUnits="userSpaceOnUse">
+              <feGaussianBlur stdDeviation="26"/>
+            </filter>
+          </defs>
+          <ellipse cx="260" cy="218" rx="105" ry="135" fill="url(#shieldGrad)" opacity=".2" filter="url(#softGlow)"/>
+          <g class="orbit" stroke="#38bdf8" stroke-opacity=".2">
+            <circle cx="260" cy="220" r="170" stroke-dasharray="4 9"/>
+            <circle cx="260" cy="220" r="128" stroke-opacity=".12"/>
+          </g>
+          <g stroke="url(#lineGrad)" stroke-width="1.5">
+            <path d="M260 220 110 160M260 220 410 150M260 220 120 330M260 220 405 335M260 220 260 55M260 220 260 385"/>
+          </g>
+          <path d="M260 78 168 112v72c0 69 40 119 92 137 52-18 92-68 92-137v-72L260 78Z" fill="url(#shieldGrad)" fill-opacity=".08" stroke="url(#shieldGrad)" stroke-width="2.5"/>
+          <path d="m226 205 25 25 47-52" stroke="#67e8f9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#22d3ee">
+            <circle cx="110" cy="160" r="5"/><circle cx="410" cy="150" r="5"/>
+            <circle cx="120" cy="330" r="5"/><circle cx="405" cy="335" r="5"/>
+            <circle cx="260" cy="55" r="5"/><circle cx="260" cy="385" r="5"/>
+          </g>
+          <g stroke="#22d3ee" stroke-opacity=".35">
+            <circle cx="110" cy="160" r="13"/><circle cx="410" cy="150" r="13"/>
+            <circle cx="120" cy="330" r="13"/><circle cx="405" cy="335" r="13"/>
+            <circle cx="260" cy="55" r="13"/><circle cx="260" cy="385" r="13"/>
+          </g>
+          <g fill="#94a3b8" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">
+            <text x="38" y="148">ENDPOINT</text><text x="418" y="138">CLOUD</text>
+            <text x="46" y="356">IDENTITY</text><text x="411" y="358">NETWORK</text>
+          </g>
+        </svg>
+        <div class="float-card float-card--top">
+          <span class="float-icon float-icon--green"><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+          <div><strong>All systems secure</strong><span>No active threats detected</span></div>
+        </div>
+        <div class="float-card float-card--bottom">
+          <span class="float-icon"><svg class="icon"><use href="#i-bolt"></use></svg></span>
+          <div><strong>12 min response</strong><span>Incident contained</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container compliance-strip reveal">
+      <span class="compliance-label">Compliance-ready for</span>
+      <div class="compliance-logos"><span>SOC 2</span><span>ISO 27001</span><span>NIST CSF</span><span>HIPAA</span><span>PCI DSS</span><span>GDPR</span></div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="container stats-grid">
+      <% stats.forEach(function(stat) { %>
+        <div class="stat reveal">
+          <strong><%= stat.value %></strong>
+          <span><%= stat.label %></span>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- Services preview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label"><svg class="icon"><use href="#i-shield"></use></svg> What we do</span>
+          <h2>Full-spectrum security,<br>one trusted partner.</h2>
+        </div>
+        <p>From the first assessment to the last line of defense, we cover every layer of your environment with practical, proven expertise.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <% services.slice(0, 3).forEach(function(service) { %>
+          <article class="service-card reveal" id="<%= service.id %>">
+            <span class="service-icon"><svg class="icon"><use href="#<%= service.icon %>"></use></svg></span>
+            <h3><%= service.title %></h3>
+            <p><%= service.short %></p>
+            <a class="text-link" href="/services#<%= service.id %>">Learn more <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+          </article>
+        <% }); %>
+      </div>
+      <div class="section-footer reveal"><a class="btn btn-outline" href="/services">View all services <svg class="icon"><use href="#i-arrow-right"></use></svg></a></div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="section section--alt">
+    <div class="container approach-grid">
+      <div class="approach-copy reveal">
+        <span class="section-label"><svg class="icon"><use href="#i-target"></use></svg> Our approach</span>
+        <h2>Security that fits your business, not the other way around.</h2>
+        <p>We start by understanding your risk, your constraints, and the way your team actually works. Then we build a defense program that strengthens your posture without getting in the way of progress.</p>
+        <ul class="check-list">
+          <li><svg class="icon"><use href="#i-check"></use></svg> No one-size-fits-all playbooks</li>
+          <li><svg class="icon"><use href="#i-check"></use></svg> Clear priorities and measurable outcomes</li>
+          <li><svg class="icon"><use href="#i-check"></use></svg> A senior team that stays with you</li>
+        </ul>
+        <a class="text-link" href="/about">Why organizations choose Aegis <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <div class="process-list reveal">
+        <% process.forEach(function(item) { %>
+          <div class="process-row">
+            <span class="process-num"><%= item.step %></span>
+            <div><h3><%= item.title %></h3><p><%= item.text %></p></div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label"><svg class="icon"><use href="#i-heart"></use></svg> Client stories</span>
+          <h2>Trusted when it matters most.</h2>
+        </div>
+        <p>Real partnerships, real outcomes. Here's what security leaders say about working with our team.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <% testimonials.forEach(function(item) { %>
+          <figure class="quote-card reveal">
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <blockquote><%= item.quote %></blockquote>
+            <figcaption>
+              <span class="avatar"><%= item.initials %></span>
+              <span><strong><%= item.name %></strong><small><%= item.role %></small></span>
+            </figcaption>
+          </figure>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/cta', {
+    heading: 'Get ahead of the next threat.',
+    text: 'Book a 30-minute call with a security expert and leave with clear, practical next steps — no obligation.',
+    button: 'Request free assessment'
+  }) %>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

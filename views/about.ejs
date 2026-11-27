@@ -1,0 +1,122 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="container page-hero-inner">
+      <span class="eyebrow reveal"><svg class="icon"><use href="#i-heart"></use></svg> About Aegis</span>
+      <h1 class="reveal">We defend with<br><span class="gradient-text">purpose, not fear.</span></h1>
+      <p class="reveal">Since <%= company.founded %>, we've helped organizations turn cybersecurity from a source of anxiety into a source of confidence.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container mission-grid">
+      <div class="mission-visual reveal" aria-hidden="true">
+        <div class="mission-card mission-card--main">
+          <div class="mission-card-top"><span class="status-dot"></span> AEGIS SOC · LIVE</div>
+          <div class="mission-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="mission-card-bottom"><span>Threats blocked today</span><strong>1,284</strong></div>
+        </div>
+        <div class="mission-card mission-card--float">
+          <svg class="icon"><use href="#i-lock"></use></svg>
+          <span>Encrypted. Monitored. Protected.</span>
+        </div>
+      </div>
+      <div class="mission-copy reveal">
+        <span class="section-label"><svg class="icon"><use href="#i-target"></use></svg> Our mission</span>
+        <h2>Make world-class security accessible to every organization.</h2>
+        <p>We founded Aegis on a simple belief: strong cybersecurity shouldn't require an army of specialists or an impossible budget. It requires focus, experience, and a partner who cares as much about your business as you do.</p>
+        <p>Today, our analysts, engineers, and responders work as an extension of your team — bringing enterprise-grade defense to companies of every size.</p>
+        <div class="mission-signature"><span class="brand-mark"><svg class="icon"><use href="#i-shield-check"></use></svg></span><div><strong>The Aegis team</strong><small>Security is a team sport</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label"><svg class="icon"><use href="#i-spark"></use></svg> What drives us</span>
+          <h2>Our values in action.</h2>
+        </div>
+        <p>These aren't posters on a wall. They're the principles that shape every decision we make and every interaction we have.</p>
+      </div>
+      <div class="card-grid card-grid--4">
+        <% values.forEach(function(value) { %>
+          <article class="value-card reveal">
+            <span class="service-icon"><svg class="icon"><use href="#<%= value.icon %>"></use></svg></span>
+            <h3><%= value.title %></h3>
+            <p><%= value.text %></p>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label"><svg class="icon"><use href="#i-users"></use></svg> The people behind the protection</span>
+          <h2>Experienced humans,<br>not just algorithms.</h2>
+        </div>
+        <p>Our team brings together decades of experience from national security, global enterprises, and the front lines of incident response.</p>
+      </div>
+      <% const team = [
+        { initials: 'AC', name: 'Alex Chen', role: 'Founder & CEO', bio: 'Former national CERT lead with 18 years in cyber defense.' },
+        { initials: 'MR', name: 'Maya Reynolds', role: 'Head of SOC', bio: 'CISSP and former enterprise security operations director.' },
+        { initials: 'DK', name: 'Daniel Kim', role: 'Lead Penetration Tester', bio: 'OSCP-certified adversary simulator and cloud security specialist.' },
+        { initials: 'PS', name: 'Priya Shah', role: 'Incident Response Lead', bio: 'GCIH analyst who has led 200+ breach investigations.' }
+      ]; %>
+      <div class="card-grid card-grid--4">
+        <% team.forEach(function(member) { %>
+          <article class="team-card reveal">
+            <div class="team-avatar"><%= member.initials %></div>
+            <h3><%= member.name %></h3>
+            <span class="team-role"><%= member.role %></span>
+            <p><%= member.bio %></p>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container timeline-grid">
+      <div class="approach-copy reveal">
+        <span class="section-label"><svg class="icon"><use href="#i-clock"></use></svg> Our journey</span>
+        <h2>Built by defenders,<br>for the long run.</h2>
+        <p>Over a decade of learning, adapting, and showing up when it counts. Here are a few milestones along the way.</p>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item"><span>2012</span><div><h3>Aegis is founded</h3><p>A small team of analysts sets out to make expert security practical for growing businesses.</p></div></div>
+        <div class="timeline-item"><span>2016</span><div><h3>24/7 SOC launches</h3><p>We open our dedicated security operations center and never stop watching.</p></div></div>
+        <div class="timeline-item"><span>2020</span><div><h3>Cloud practice expands</h3><p>We double our cloud security team to meet the shift to distributed infrastructure.</p></div></div>
+        <div class="timeline-item"><span>2024</span><div><h3>500 organizations protected</h3><p>Our clients span finance, healthcare, SaaS, and critical infrastructure worldwide.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cert-section">
+    <div class="container reveal">
+      <p class="cert-title">Expertise backed by industry certifications</p>
+      <div class="cert-row">
+        <% certifications.forEach(function(cert) { %>
+          <span class="cert-pill"><svg class="icon"><use href="#i-award"></use></svg> <%= cert %></span>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/cta', {
+    heading: 'Let’s build your defense together.',
+    text: 'Get to know our team and find out how we can help protect what matters most to your business.',
+    button: 'Meet our team'
+  }) %>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

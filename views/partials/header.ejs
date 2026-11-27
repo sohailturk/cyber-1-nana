@@ -1,0 +1,20 @@
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="<%= company.name %> <%= company.suffix %> home">
+      <span class="brand-mark"><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+      <span class="brand-text"><%= company.name %><span><%= company.suffix %></span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <% nav.forEach(function(item) { %>
+        <a class="nav-link <%= active === item.href ? 'is-active' : '' %>" href="<%= item.href %>"><%= item.label %></a>
+      <% }); %>
+      <a class="btn btn-primary btn-sm nav-cta" href="/contact">Free assessment <svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <svg class="icon icon-open"><use href="#i-menu"></use></svg>
+      <svg class="icon icon-close"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+</header>

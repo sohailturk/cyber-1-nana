@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="error-page">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="container error-inner">
+      <span class="error-code"><%= serverError ? '500' : '404' %></span>
+      <span class="shield-badge"><svg class="icon"><use href="#<%= serverError ? 'i-alert' : 'i-shield' %>"></use></svg></span>
+      <h1><%= serverError ? 'Something went wrong.' : 'This page is off the map.' %></h1>
+      <p><%= serverError ? 'Our team has been notified. Please try again in a moment.' : 'The page you are looking for may have moved, or it never existed. Let’s get you back to safety.' %></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/">Back to homepage <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+        <a class="btn btn-ghost btn-lg" href="/contact">Contact support</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

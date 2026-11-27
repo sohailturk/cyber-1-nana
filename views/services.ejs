@@ -1,0 +1,121 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="container page-hero-inner">
+      <span class="eyebrow reveal"><svg class="icon"><use href="#i-spark"></use></svg> Our services</span>
+      <h1 class="reveal">Defense in depth,<br><span class="gradient-text">delivered with clarity.</span></h1>
+      <p class="reveal">Whether you need a fully managed security operation, a one-time assessment, or an expert team on call, we meet you where you are.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary btn-lg" href="/contact">Talk to an expert <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#engagements">See engagement options</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label"><svg class="icon"><use href="#i-shield"></use></svg> Security capabilities</span>
+          <h2>Every layer covered.</h2>
+        </div>
+        <p>Six core practices, one integrated strategy. Each service is built around your risk profile and designed to produce outcomes you can measure.</p>
+      </div>
+
+      <div class="service-detail-list">
+        <% services.forEach(function(service, index) { %>
+          <article class="service-detail reveal" id="<%= service.id %>">
+            <div class="service-detail-icon"><svg class="icon"><use href="#<%= service.icon %>"></use></svg></div>
+            <div class="service-detail-copy">
+              <span class="service-index">/<%= String(index + 1).padStart(2, '0') %></span>
+              <h3><%= service.title %></h3>
+              <p><%= service.detail %></p>
+              <ul class="point-grid">
+                <% service.points.forEach(function(point) { %>
+                  <li><svg class="icon"><use href="#i-check"></use></svg> <%= point %></li>
+                <% }); %>
+              </ul>
+              <a class="text-link" href="/contact?service=<%= encodeURIComponent(service.title) %>">Enquire about this service <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="engagements">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label"><svg class="icon"><use href="#i-globe"></use></svg> Ways to work together</span>
+          <h2>Flexible engagement models.</h2>
+        </div>
+        <p>Choose the level of support that matches your maturity, budget, and threat landscape. We can scale with you as your program grows.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <article class="plan-card reveal">
+          <span class="plan-tag">Project-based</span>
+          <h3>Assessment</h3>
+          <p>A focused engagement to understand your current posture and get a prioritized roadmap.</p>
+          <ul class="check-list check-list--compact">
+            <li><svg class="icon"><use href="#i-check"></use></svg> 2–4 week timeline</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Executive report & workshop</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Fixed scope and fee</li>
+          </ul>
+        </article>
+        <article class="plan-card plan-card--featured reveal">
+          <span class="plan-tag">Most popular</span>
+          <h3>Managed defense</h3>
+          <p>Continuous monitoring and response from our SOC, with a dedicated team that knows your environment.</p>
+          <ul class="check-list check-list--compact">
+            <li><svg class="icon"><use href="#i-check"></use></svg> 24/7 detection & response</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Monthly strategy reviews</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Predictable monthly cost</li>
+          </ul>
+        </article>
+        <article class="plan-card reveal">
+          <span class="plan-tag">Dedicated</span>
+          <h3>Embedded team</h3>
+          <p>Senior specialists working alongside your people, from program design through day-to-day execution.</p>
+          <ul class="check-list check-list--compact">
+            <li><svg class="icon"><use href="#i-check"></use></svg> On-site or remote experts</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Custom scope and staffing</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Long-term partnership</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container approach-grid">
+      <div class="approach-copy reveal">
+        <span class="section-label"><svg class="icon"><use href="#i-trending"></use></svg> How we work</span>
+        <h2>A clear path from risk to resilience.</h2>
+        <p>Every engagement follows the same disciplined cycle, so you always know what we're doing, why, and what comes next.</p>
+        <a class="btn btn-outline" href="/contact">Start the conversation <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <div class="process-list reveal">
+        <% process.forEach(function(item) { %>
+          <div class="process-row">
+            <span class="process-num"><%= item.step %></span>
+            <div><h3><%= item.title %></h3><p><%= item.text %></p></div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/cta', {
+    heading: 'Not sure where to start?',
+    text: 'Tell us about your environment and goals. We will recommend the right first step — even if it is not a service we sell.',
+    button: 'Book a free consultation'
+  }) %>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

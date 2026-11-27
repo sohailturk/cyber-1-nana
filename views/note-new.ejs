@@ -1,0 +1,101 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero page-hero--compact">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="container page-hero-inner">
+      <span class="eyebrow reveal"><svg class="icon"><use href="#i-spark"></use></svg> New knowledge</span>
+      <h1 class="reveal">Capture what<br><span class="gradient-text">matters.</span></h1>
+      <p class="reveal">Write it once, share it with the whole team, and keep the details that make a difference.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container composer-grid">
+      <div class="form-panel composer-form reveal">
+        <div class="form-head">
+          <h2>Write a new note</h2>
+          <p>Be specific. Future you (and your teammates) will thank you.</p>
+        </div>
+
+        <form method="POST" action="/notes/new" novalidate>
+          <div class="field">
+            <label for="title">Title <span>*</span></label>
+            <input id="title" name="title" type="text" maxlength="160" placeholder="e.g. Phishing campaign — Q3 findings" value="<%= values.title || '' %>" <%= errors.title ? 'aria-invalid="true" aria-describedby="title-error"' : '' %>>
+            <% if (errors.title) { %><small class="field-error" id="title-error"><%= errors.title %></small><% } %>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="authorId">Author <span>*</span></label>
+              <div class="select-wrap">
+                <select id="authorId" name="authorId" <%= errors.author ? 'aria-invalid="true"' : '' %>>
+                  <% users.forEach(function(user) { %>
+                    <option value="<%= user.id %>" data-name="<%= user.name %>" data-role="<%= user.role %>" <%= String(values.authorId) === String(user.id) ? 'selected' : '' %>><%= user.name %> — <%= user.role %></option>
+                  <% }); %>
+                </select>
+                <svg class="icon"><use href="#i-chevron-down"></use></svg>
+              </div>
+              <% if (errors.author) { %><small class="field-error"><%= errors.author %></small><% } %>
+            </div>
+
+            <div class="field">
+              <label>Priority <span>*</span></label>
+              <% const priorities = ['low', 'medium', 'high']; %>
+              <div class="segmented" role="radiogroup" aria-label="Priority">
+                <% priorities.forEach(function(priority) { %>
+                  <label class="segmented-option segmented-<%= priority %>">
+                    <input type="radio" name="priority" value="<%= priority %>" <%= values.priority === priority ? 'checked' : '' %>>
+                    <span><%= priority %></span>
+                  </label>
+                <% }); %>
+              </div>
+              <% if (errors.priority) { %><small class="field-error"><%= errors.priority %></small><% } %>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="content">Note content <span>*</span></label>
+            <textarea id="content" name="content" rows="9" maxlength="5000" placeholder="What happened? What did you find? What should the team do next?" <%= errors.content ? 'aria-invalid="true" aria-describedby="content-error"' : '' %>><%= values.content || '' %></textarea>
+            <% if (errors.content) { %><small class="field-error" id="content-error"><%= errors.content %></small><% } %>
+            <small class="char-count" id="charCount">0 / 5,000 characters</small>
+          </div>
+
+          <div class="composer-actions">
+            <button class="btn btn-primary btn-lg" type="submit">Publish note <svg class="icon"><use href="#i-arrow-right"></use></svg></button>
+            <a class="btn btn-ghost btn-lg" href="/notes">Cancel</a>
+          </div>
+        </form>
+      </div>
+
+      <aside class="composer-aside reveal">
+        <div class="preview-card">
+          <div class="preview-head"><span class="status-dot"></span> Live preview</div>
+          <div class="preview-body">
+            <span class="priority-badge priority-medium" id="previewPriority"><span class="priority-dot"></span>medium</span>
+            <h3 id="previewTitle">Your note title</h3>
+            <p id="previewContent">Start writing and your note will appear here...</p>
+            <div class="note-author preview-author">
+              <span class="avatar" id="previewAvatar">TM</span>
+              <span><strong id="previewAuthor">Team member</strong><small id="previewRole">Author</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <span class="section-label"><svg class="icon"><use href="#i-spark"></use></svg> Writing tips</span>
+          <ul class="check-list check-list--compact">
+            <li><svg class="icon"><use href="#i-check"></use></svg> Lead with the outcome or finding</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Include dates, systems, and owners</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> End with a clear next action</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>
