@@ -1,6 +1,6 @@
 # Aegis Cyber — Express + EJS + Prisma + PostgreSQL
 
-A professional, responsive cybersecurity company website with a shared notes knowledge base. Built with Express, EJS, Prisma, and PostgreSQL 17 running in Docker. No frontend build step required.
+A professional, responsive cybersecurity company website with a team directory and shared notes knowledge base. Built with Express, EJS, Prisma, and PostgreSQL 17 running in Docker. No frontend build step required.
 
 ## Quick start
 
@@ -42,6 +42,8 @@ npm run prisma:generate
 - `/` — home: hero, stats, services preview, approach, testimonials
 - `/services` — service details, engagement models, process
 - `/about` — mission, values, team, timeline, certifications
+- `/users` — team directory with note counts, roles, and remove action
+- `/users/new` — add a team member with live preview
 - `/notes` — notes dashboard, stats, priority badges, author info, delete action
 - `/notes/new` — note composer with live preview, author picker, and priority selector
 - `/contact` — validated enquiry form, direct contact details, FAQ
@@ -56,7 +58,9 @@ Prisma models (in `prisma/schema.prisma`):
 - **User** → table `users`: `id`, `name`, `email` (unique), `role`, `createdAt`, `notes`
 - **Note** → table `notes`: `id`, `title`, `content`, `priority`, `createdAt`, `updatedAt`, `authorId`, `author`
 
-Notes belong to a user via a foreign key with `onDelete: Cascade`. The note form validates title, content, author, and priority on the server before writing to PostgreSQL.
+Notes belong to a user via a foreign key with `onDelete: Cascade`. The note form validates title, content, author, and priority on the server before writing to PostgreSQL. The user form validates name, role, and a unique email address; removing a user also removes their notes through the cascade.
+
+`npm run db:seed` is idempotent: it upserts seven demo users by email and inserts twelve demo notes only if they don't already exist, so it is safe to run on EC2 without erasing data created through the UI.
 
 ## Project structure
 
@@ -72,6 +76,8 @@ views/
   index.ejs            Homepage
   services.ejs         Services page
   about.ejs            About page
+  users.ejs            Team directory
+  user-new.ejs         Add user form + live preview
   notes.ejs            Notes dashboard
   note-new.ejs         New note form + live preview
   contact.ejs          Contact page
@@ -79,7 +85,7 @@ views/
   partials/            Shared head, header, footer, icons, CTA
 public/
   css/style.css        All styling and responsive rules
-  js/main.js           Mobile nav, scroll reveals, FAQ, note preview
+  js/main.js           Mobile nav, scroll reveals, FAQ, note/user previews
   images/favicon.svg   Site icon
 Dockerfile             Production image build
 docker-entrypoint.sh   Runs Prisma migrations then starts the app

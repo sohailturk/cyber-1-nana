@@ -11,6 +11,7 @@ const nav = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'About', href: '/about' },
+  { label: 'Users', href: '/users' },
   { label: 'Notes', href: '/notes' },
   { label: 'Contact', href: '/contact' }
 ];

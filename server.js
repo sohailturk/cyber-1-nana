@@ -215,6 +215,85 @@ app.post('/notes/:id/delete', async (req, res) => {
   return res.redirect('/notes');
 });
 
+/* ---------------------------------- Users ------------------------------------ */
+app.get('/users', async (req, res) => {
+  const [users, noteCount, roles] = await Promise.all([
+    prisma.user.findMany({
+      include: { _count: { select: { notes: true } } },
+      orderBy: { createdAt: 'desc' }
+    }),
+    prisma.note.count(),
+    prisma.user.groupBy({ by: ['role'] })
+  ]);
+
+  const decorated = users.map((user) => ({
+    ...user,
+    initials: initialsOf(user.name),
+    dateLabel: dateLabel(user.createdAt),
+    noteCount: user._count.notes
+  }));
+
+  page(res, 'users', 'Team Directory',
+    'Manage the Aegis Cyber team and see who is contributing to the knowledge base.',
+    'users', {
+      users: decorated,
+      stats: { people: users.length, notes: noteCount, roles: roles.length },
+      created: req.query.created === '1',
+      deleted: req.query.deleted === '1'
+    });
+});
+
+app.get('/users/new', (req, res) => {
+  page(res, 'user-new', 'Add Team Member',
+    'Add a new user to the Aegis Cyber team directory.',
+    'users', {
+      values: { name: '', email: '', role: 'Analyst' },
+      errors: {}
+    });
+});
+
+app.post('/users/new', async (req, res) => {
+  const values = {
+    name: clean(req.body.name),
+    email: clean(req.body.email).toLowerCase(),
+    role: clean(req.body.role)
+  };
+  const errors = {};
+
+  if (values.name.length < 2 || values.name.length > 120) {
+    errors.name = 'Name must be between 2 and 120 characters.';
+  }
+  if (values.email.length > 255 || !emailPattern.test(values.email)) {
+    errors.email = 'Please enter a valid email address.';
+  } else {
+    const existing = await prisma.user.findUnique({ where: { email: values.email } });
+    if (existing) errors.email = 'A team member with this email already exists.';
+  }
+  if (values.role.length < 2 || values.role.length > 120) {
+    errors.role = 'Role must be between 2 and 120 characters.';
+  }
+
+  if (Object.keys(errors).length) {
+    return res.status(400).render('user-new', {
+      title: 'Add Team Member',
+      description: 'Add a new user to the Aegis Cyber team directory.',
+      active: 'users',
+      values,
+      errors
+    });
+  }
+
+  await prisma.user.create({ data: values });
+
+  return res.redirect('/users?created=1');
+});
+
+app.post('/users/:id/delete', async (req, res) => {
+  const id = Number.parseInt(req.params.id, 10);
+  if (Number.isInteger(id) && id > 0) await prisma.user.deleteMany({ where: { id } });
+  return res.redirect('/users?deleted=1');
+});
+
 /* --------------------------------- 404 & errors ------------------------------ */
 app.use((req, res) => {
   res.status(404).render('404', {

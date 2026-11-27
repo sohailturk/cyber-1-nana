@@ -1,0 +1,75 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <section class="page-hero page-hero--compact">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="container page-hero-inner">
+      <span class="eyebrow reveal"><svg class="icon"><use href="#i-users"></use></svg> Team directory</span>
+      <h1 class="reveal">The people<br><span class="gradient-text">behind the defense.</span></h1>
+      <p class="reveal">Every analyst, responder, and engineer who keeps our clients one step ahead.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary btn-lg" href="/users/new">Add team member <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+        <a class="btn btn-ghost btn-lg" href="/notes">View team notes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section users-section">
+    <div class="container">
+      <% if (created) { %>
+        <div class="alert alert--success users-alert" role="status">
+          <span class="alert-icon"><svg class="icon"><use href="#i-check-badge"></use></svg></span>
+          <div><strong>Team member added.</strong><p>They can now be assigned as an author on notes.</p></div>
+        </div>
+      <% } %>
+      <% if (deleted) { %>
+        <div class="alert alert--error users-alert" role="status">
+          <span class="alert-icon"><svg class="icon"><use href="#i-check-badge"></use></svg></span>
+          <div><strong>Team member removed.</strong><p>Their notes were removed as well.</p></div>
+        </div>
+      <% } %>
+
+      <div class="notes-stats reveal">
+        <div class="notes-stat"><span class="notes-stat-icon"><svg class="icon"><use href="#i-users"></use></svg></span><div><strong><%= stats.people %></strong><small>Team members</small></div></div>
+        <div class="notes-stat"><span class="notes-stat-icon notes-stat-icon--indigo"><svg class="icon"><use href="#i-code"></use></svg></span><div><strong><%= stats.notes %></strong><small>Team notes</small></div></div>
+        <div class="notes-stat"><span class="notes-stat-icon notes-stat-icon--red"><svg class="icon"><use href="#i-award"></use></svg></span><div><strong><%= stats.roles %></strong><small>Distinct roles</small></div></div>
+      </div>
+
+      <% if (users.length) { %>
+        <div class="users-grid">
+          <% users.forEach(function(user) { %>
+            <article class="user-card reveal">
+              <div class="user-card-top">
+                <span class="user-avatar"><%= user.initials %></span>
+                <div class="user-identity">
+                  <h3><%= user.name %></h3>
+                  <span class="role-badge"><%= user.role %></span>
+                </div>
+              </div>
+              <a class="user-email" href="mailto:<%= user.email %>"><svg class="icon"><use href="#i-mail"></use></svg> <%= user.email %></a>
+              <div class="user-card-bottom">
+                <span class="user-note-count"><svg class="icon"><use href="#i-code"></use></svg> <%= user.noteCount %> <%= user.noteCount === 1 ? 'note' : 'notes' %></span>
+                <span class="note-date"><svg class="icon"><use href="#i-clock"></use></svg> Joined <%= user.dateLabel %></span>
+                <form method="POST" action="/users/<%= user.id %>/delete">
+                  <button class="note-delete" type="submit" aria-label="Remove <%= user.name %>" title="Remove team member"><svg class="icon"><use href="#i-close"></use></svg></button>
+                </form>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <div class="empty-state reveal">
+          <span class="empty-icon"><svg class="icon"><use href="#i-users"></use></svg></span>
+          <h2>No team members yet.</h2>
+          <p>Add your first team member to start assigning authors to notes.</p>
+          <a class="btn btn-primary" href="/users/new">Add your first member <svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

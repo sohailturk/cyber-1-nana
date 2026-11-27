@@ -96,3 +96,30 @@ if (noteTitle && noteContent && authorSelect) {
   document.querySelectorAll('input[name="priority"]').forEach((radio) => radio.addEventListener('change', updatePreview));
   updatePreview();
 }
+
+/* User form: live directory preview */
+const userName = document.getElementById('name');
+const userEmail = document.getElementById('email');
+const userRole = document.getElementById('role');
+
+if (userName && userEmail && userRole) {
+  const previewUserAvatar = document.getElementById('previewUserAvatar');
+  const previewUserName = document.getElementById('previewUserName');
+  const previewUserRole = document.getElementById('previewUserRole');
+  const previewUserEmail = document.getElementById('previewUserEmail');
+
+  const updateUserPreview = () => {
+    const name = userName.value.trim() || 'New team member';
+    const role = userRole.value.trim() || 'Analyst';
+    const email = userEmail.value.trim();
+
+    previewUserAvatar.textContent = name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase() || 'TM';
+    previewUserName.textContent = name;
+    previewUserRole.textContent = role;
+    previewUserEmail.textContent = email || 'name@aegiscyber.com';
+    previewUserEmail.href = email ? `mailto:${email}` : 'mailto:';
+  };
+
+  [userName, userEmail, userRole].forEach((element) => element.addEventListener('input', updateUserPreview));
+  updateUserPreview();
+}
